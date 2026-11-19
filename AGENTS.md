@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep each requested content page as a separate TanStack leaf route with its own head metadata; the root provides shared navigation and footer so all pages remain consistent.
+- Maintain original photograph URLs and classifications in the shared photo mapping and verified business content in the content module so changes have one source of truth.
+- Use an explicitly labeled email-draft inquiry flow until a delivery service is connected; never report an inquiry as sent without verified delivery.
+- Generate sitemap and canonical URLs from the public site origin; update that origin and sitemap when a permanent production domain is assigned.

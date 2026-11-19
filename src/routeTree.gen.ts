@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BraceletsRouteImport } from './routes/bracelets'
+import { Route as BridalJewelryRouteImport } from './routes/bridal-jewelry'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomJewelryRouteImport } from './routes/custom-jewelry'
+import { Route as EarringsRouteImport } from './routes/earrings'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as JewelryRouteImport } from './routes/jewelry'
+import { Route as JewelryCareRouteImport } from './routes/jewelry-care'
+import { Route as JewelrySourcingRouteImport } from './routes/jewelry-sourcing'
+import { Route as NecklacesRouteImport } from './routes/necklaces'
+import { Route as RingsRouteImport } from './routes/rings'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BraceletsRoute = BraceletsRouteImport.update({
+  id: '/bracelets',
+  path: '/bracelets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BridalJewelryRoute = BridalJewelryRouteImport.update({
+  id: '/bridal-jewelry',
+  path: '/bridal-jewelry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomJewelryRoute = CustomJewelryRouteImport.update({
+  id: '/custom-jewelry',
+  path: '/custom-jewelry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarringsRoute = EarringsRouteImport.update({
+  id: '/earrings',
+  path: '/earrings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JewelryRoute = JewelryRouteImport.update({
+  id: '/jewelry',
+  path: '/jewelry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JewelryCareRoute = JewelryCareRouteImport.update({
+  id: '/jewelry-care',
+  path: '/jewelry-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JewelrySourcingRoute = JewelrySourcingRouteImport.update({
+  id: '/jewelry-sourcing',
+  path: '/jewelry-sourcing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NecklacesRoute = NecklacesRouteImport.update({
+  id: '/necklaces',
+  path: '/necklaces',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RingsRoute = RingsRouteImport.update({
+  id: '/rings',
+  path: '/rings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bracelets': typeof BraceletsRoute
+  '/bridal-jewelry': typeof BridalJewelryRoute
+  '/contact': typeof ContactRoute
+  '/custom-jewelry': typeof CustomJewelryRoute
+  '/earrings': typeof EarringsRoute
+  '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
+  '/jewelry': typeof JewelryRoute
+  '/jewelry-care': typeof JewelryCareRoute
+  '/jewelry-sourcing': typeof JewelrySourcingRoute
+  '/necklaces': typeof NecklacesRoute
+  '/rings': typeof RingsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bracelets': typeof BraceletsRoute
+  '/bridal-jewelry': typeof BridalJewelryRoute
+  '/contact': typeof ContactRoute
+  '/custom-jewelry': typeof CustomJewelryRoute
+  '/earrings': typeof EarringsRoute
+  '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
+  '/jewelry': typeof JewelryRoute
+  '/jewelry-care': typeof JewelryCareRoute
+  '/jewelry-sourcing': typeof JewelrySourcingRoute
+  '/necklaces': typeof NecklacesRoute
+  '/rings': typeof RingsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bracelets': typeof BraceletsRoute
+  '/bridal-jewelry': typeof BridalJewelryRoute
+  '/contact': typeof ContactRoute
+  '/custom-jewelry': typeof CustomJewelryRoute
+  '/earrings': typeof EarringsRoute
+  '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
+  '/jewelry': typeof JewelryRoute
+  '/jewelry-care': typeof JewelryCareRoute
+  '/jewelry-sourcing': typeof JewelrySourcingRoute
+  '/necklaces': typeof NecklacesRoute
+  '/rings': typeof RingsRoute
+  '/testimonials': typeof TestimonialsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/bracelets'
+    | '/bridal-jewelry'
+    | '/contact'
+    | '/custom-jewelry'
+    | '/earrings'
+    | '/faq'
+    | '/gallery'
+    | '/jewelry'
+    | '/jewelry-care'
+    | '/jewelry-sourcing'
+    | '/necklaces'
+    | '/rings'
+    | '/testimonials'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/bracelets'
+    | '/bridal-jewelry'
+    | '/contact'
+    | '/custom-jewelry'
+    | '/earrings'
+    | '/faq'
+    | '/gallery'
+    | '/jewelry'
+    | '/jewelry-care'
+    | '/jewelry-sourcing'
+    | '/necklaces'
+    | '/rings'
+    | '/testimonials'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/bracelets'
+    | '/bridal-jewelry'
+    | '/contact'
+    | '/custom-jewelry'
+    | '/earrings'
+    | '/faq'
+    | '/gallery'
+    | '/jewelry'
+    | '/jewelry-care'
+    | '/jewelry-sourcing'
+    | '/necklaces'
+    | '/rings'
+    | '/testimonials'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BraceletsRoute: typeof BraceletsRoute
+  BridalJewelryRoute: typeof BridalJewelryRoute
+  ContactRoute: typeof ContactRoute
+  CustomJewelryRoute: typeof CustomJewelryRoute
+  EarringsRoute: typeof EarringsRoute
+  FaqRoute: typeof FaqRoute
+  GalleryRoute: typeof GalleryRoute
+  JewelryRoute: typeof JewelryRoute
+  JewelryCareRoute: typeof JewelryCareRoute
+  JewelrySourcingRoute: typeof JewelrySourcingRoute
+  NecklacesRoute: typeof NecklacesRoute
+  RingsRoute: typeof RingsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bracelets': {
+      id: '/bracelets'
+      path: '/bracelets'
+      fullPath: '/bracelets'
+      preLoaderRoute: typeof BraceletsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bridal-jewelry': {
+      id: '/bridal-jewelry'
+      path: '/bridal-jewelry'
+      fullPath: '/bridal-jewelry'
+      preLoaderRoute: typeof BridalJewelryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-jewelry': {
+      id: '/custom-jewelry'
+      path: '/custom-jewelry'
+      fullPath: '/custom-jewelry'
+      preLoaderRoute: typeof CustomJewelryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/earrings': {
+      id: '/earrings'
+      path: '/earrings'
+      fullPath: '/earrings'
+      preLoaderRoute: typeof EarringsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jewelry': {
+      id: '/jewelry'
+      path: '/jewelry'
+      fullPath: '/jewelry'
+      preLoaderRoute: typeof JewelryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jewelry-care': {
+      id: '/jewelry-care'
+      path: '/jewelry-care'
+      fullPath: '/jewelry-care'
+      preLoaderRoute: typeof JewelryCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jewelry-sourcing': {
+      id: '/jewelry-sourcing'
+      path: '/jewelry-sourcing'
+      fullPath: '/jewelry-sourcing'
+      preLoaderRoute: typeof JewelrySourcingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/necklaces': {
+      id: '/necklaces'
+      path: '/necklaces'
+      fullPath: '/necklaces'
+      preLoaderRoute: typeof NecklacesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rings': {
+      id: '/rings'
+      path: '/rings'
+      fullPath: '/rings'
+      preLoaderRoute: typeof RingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BraceletsRoute: BraceletsRoute,
+  BridalJewelryRoute: BridalJewelryRoute,
+  ContactRoute: ContactRoute,
+  CustomJewelryRoute: CustomJewelryRoute,
+  EarringsRoute: EarringsRoute,
+  FaqRoute: FaqRoute,
+  GalleryRoute: GalleryRoute,
+  JewelryRoute: JewelryRoute,
+  JewelryCareRoute: JewelryCareRoute,
+  JewelrySourcingRoute: JewelrySourcingRoute,
+  NecklacesRoute: NecklacesRoute,
+  RingsRoute: RingsRoute,
+  TestimonialsRoute: TestimonialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
