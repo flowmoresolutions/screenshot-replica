@@ -5,3 +5,8 @@
 - [x] Add gallery filters, accessible lightbox, FAQs and honest contact inquiry flow.
 - [x] Add page metadata, structured data, sitemap and favicon.
 - [x] Verify pages, navigation, images, mobile layouts and interactions.
+
+## Portable production images
+- [x] Copy every original photo and logo into organized public/images folders without altering bytes.
+- [x] Replace all active image references with local paths without changing presentation.
+- [x] Audit all pages, gallery controls, image requests and file integrity.
