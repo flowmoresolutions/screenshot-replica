@@ -1,7 +1,7 @@
 # M Bee Jewelry redesign
-- [ ] Inspect and map original photography and logo.
-- [ ] Build the design system, shared navigation and footer.
-- [ ] Complete all 15 requested pages with original content and photographs.
-- [ ] Add gallery filters, accessible lightbox, FAQs and honest contact inquiry flow.
-- [ ] Add page metadata, structured data, sitemap and favicon.
-- [ ] Verify pages, navigation, images, mobile layouts and interactions.
+- [x] Inspect and map original photography and logo.
+- [x] Build the design system, shared navigation and footer.
+- [x] Complete all 15 requested pages with original content and photographs.
+- [x] Add gallery filters, accessible lightbox, FAQs and honest contact inquiry flow.
+- [x] Add page metadata, structured data, sitemap and favicon.
+- [x] Verify pages, navigation, images, mobile layouts and interactions.

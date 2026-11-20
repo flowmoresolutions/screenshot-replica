@@ -59,5 +59,9 @@ export const photos = [
   { id: 27, src: asset27.url, category: "All", alt: "Fine jewelry selection" },
   { id: 28, src: asset28.url, category: "Logo", alt: "M Bee Jewelry official logo" },
 ];
-export const photo = (id: number) => photos.find(p => p.id === id) ?? photos[0];
+export const photo = (id: number) => {
+  const found = photos.find(p => p.id === id);
+  if (!found) throw new Error(`Unknown original photograph: ${id}`);
+  return found;
+};
 export const jewelryPhotos = photos.filter(p => !["Portrait", "Logo"].includes(p.category));
