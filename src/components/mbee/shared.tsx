@@ -183,8 +183,8 @@ export function CTA() {
       <div className="eyebrow">Made personal. Made meaningful.</div>
       <h2>Let’s Create Something Meaningful.</h2>
       <p>
-        Whether you have a clear vision or need a little inspiration, Megan is here to help you
-        discover or create something extraordinary.
+        M Bee Jewelry is your personal jewelry concierge. Whether you have a clear vision or need a
+        little inspiration, Megan will help you find or create something uniquely yours.
       </p>
       <Button variant="editorial" asChild>
         <Link to="/contact">
@@ -208,7 +208,7 @@ export function PageHeading({
       <div className="breadcrumb">
         <Link to="/">Home</Link> / {label}
       </div>
-      <div className="eyebrow">M Bee Jewelry · {label}</div>
+      <div className="eyebrow eyebrow-lg">M Bee Jewelry · {label}</div>
       <h1>{title}</h1>
       <p>{description}</p>
     </div>

@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowLeft, X, Mail } from "lucide-react";
+import { ArrowRight, ArrowLeft, X } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitInquiry, inquirySchema } from "@/lib/contact.functions";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { categories, testimonials, contact, carePolicy } from "@/lib/content";
@@ -24,8 +26,8 @@ export function HomePage() {
             beautifully told.
           </h1>
           <p>
-            Exceptional jewelry. Personal guidance.
-            <br />A beautifully tailored experience.
+            M Bee Jewelry is your personal jewelry concierge, offering a thoughtfully tailored,
+            on-demand approach to fine jewelry.
           </p>
           <div className="hero-actions">
             <Button variant="editorial" asChild>
@@ -52,7 +54,7 @@ export function HomePage() {
           <p>
             The most beautiful jewelry begins with you. At M Bee Jewelry, Megan thoughtfully sources
             and helps create fine jewelry around your style, your budget and the moments that
-            matter—without the traditional retail experience.
+            matter—without the traditional retail experience. Every jewelry journey begins with a conversation.
           </p>
           <Button variant="text" asChild>
             <Link to="/about">
@@ -188,23 +190,25 @@ export function AboutPage() {
           </h2>
           <p>
             I believe the most meaningful jewelry begins with a relationship. Listening to your
-            story, understanding what matters to you, and guiding you toward something you love—that
+            story, understanding what matters to you and guiding you toward something you love—that
             is the heart of M Bee Jewelry.
           </p>
           <p>
             I graduated from the University of Virginia with degrees in engineering and economics.
-            Investment banking taught me technical detail and precision; architectural design and
-            construction project management helped shape my eye for aesthetics.
+            After many years in banking and many more as a mom, I eventually turned toward my
+            creative passion for jewelry design. My secret recipe combines my technical background
+            and meticulous personality with an eye for aesthetics and desire to provide exceptional
+            service.
           </p>
           <p>
-            Today, I bring that same blend of creativity and attention to detail to your fine
-            jewelry experience.
+            My end goal is that every client has an outstanding and unforgettable fine jewelry
+            experience.
           </p>
         </div>
       </section>
       <section className="section muted-band">
         <div className="container">
-          <div className="eyebrow">My journey</div>
+          <div className="eyebrow eyebrow-lg">My Journey</div>
           <h2>A passion that became personal.</h2>
           <div className="timeline">
             <div>
@@ -234,9 +238,9 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section container editorial-split">
+      <section className="section container editorial-split mission-section">
         <div>
-          <div className="eyebrow">My mission & vision</div>
+          <div className="eyebrow eyebrow-lg">My Mission and Vision</div>
           <h2>
             A different kind of
             <br />
@@ -270,7 +274,7 @@ export function CollectionsPage() {
       <PageHeading
         label="Jewelry Collections"
         title="Explore the World of M Bee Jewelry."
-        description="A collection of possibilities, thoughtfully selected around you. Find your inspiration—and let Megan help with the rest."
+        description="A collection of possibilities, thoughtfully selected around you. As your personal jewelry concierge, Megan sources and creates pieces on demand—so every photograph is inspiration, not inventory."
       />
       <section className="container pb-20">
         <Categories />
@@ -398,7 +402,7 @@ export function CustomPage() {
       <PageHeading
         label="Custom Jewelry"
         title="Designed Around You."
-        description="Your inspiration, brought to life through thoughtful guidance, considered details and a truly personal approach."
+        description="Your inspiration brought to life through thoughtful guidance, considered details and a truly personal approach."
       />
       <section className="container category-editorial reverse">
         <img src={photo(9).src} alt="A selection of red gemstones in different cuts" />
@@ -438,15 +442,14 @@ export function CustomPage() {
           </h2>
           <p>
             Engagement rings, wedding bands, necklaces, bracelets, earrings, personalized gifts and
-            statement pieces can all begin with a custom conversation.
+            statement pieces all begin with a custom conversation.
           </p>
         </div>
         <div>
           <h3>Materials & gemstones</h3>
           <p>
-            Explore yellow, white and rose gold, platinum and sterling silver. Discover diamonds,
-            precious gemstones and semi-precious stones, with guidance on the materials that suit
-            your design and budget.
+            Explore yellow, white and rose gold, along with platinum. Discover diamonds and precious
+            gemstones, with guidance on the materials that best suit your design and budget.
           </p>
           <h3>A collaborative creation</h3>
           <p>
@@ -484,7 +487,7 @@ export function SourcingPage() {
           <p>
             Megan begins by understanding your style, preferences, occasion and budget. She then
             researches suitable options, compares quality and details, and presents a curated
-            selection for you to consider.
+            selection for you to consider—a personal, on-demand concierge approach to fine jewelry.
           </p>
           <p>
             No overwhelming showroom. No pressure to choose from what is on hand. Just personal
@@ -674,7 +677,7 @@ export function GalleryPage() {
       <PageHeading
         label="Gallery"
         title="A Collection of Beautiful Creations."
-        description="Explore a selection of jewelry that celebrates personal style, thoughtful design and timeless beauty."
+        description="Every jewelry journey begins with a conversation. Explore the gallery for inspiration, then let Megan help you find or create something uniquely yours."
       />
       <section className="container pb-20">
         <div className="gallery-filters" aria-label="Filter jewelry">
@@ -764,28 +767,33 @@ export function GalleryPage() {
 export function ContactPage() {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState(false);
-  const [draft, setDraft] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false);
+  const send = useServerFn(submitInquiry);
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     const form = e.currentTarget;
-    const data = new FormData(form);
-    const first = String(data.get("first") ?? "").trim();
-    const last = String(data.get("last") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
-    if (!first || !last || !message || !email.includes("@")) {
+    const raw = Object.fromEntries(new FormData(form).entries());
+    const parsed = inquirySchema.safeParse(raw);
+    if (!parsed.success) {
       setError(true);
-      setNotice("Please complete your name, a valid email address and your message.");
+      setNotice(parsed.error.issues[0]?.message ?? "Please check the form.");
       return;
     }
-    const interest = String(data.get("interest"));
-    const body = `Hello Megan,\n\n${message}\n\n${first} ${last}\nEmail: ${email}\nPhone: ${data.get("phone") || "Not provided"}\nInterest: ${interest}\nBudget: ${data.get("budget") || "Not provided"}`;
-    const href = `mailto:${contact.email}?subject=${encodeURIComponent(`Jewelry inquiry — ${interest}`)}&body=${encodeURIComponent(body)}`;
-    setDraft(href);
-    setError(false);
-    setNotice(
-      "Your email draft is ready. Open it below and send it from your email app. This inquiry has not been sent by the website.",
-    );
+    setSending(true);
+    setNotice("");
+    try {
+      const res = await send({ data: parsed.data });
+      if (!res.ok) throw new Error("failed");
+      form.reset();
+      setError(false);
+      setNotice("Thank you. Your inquiry has been received, and Megan will be in touch soon.");
+    } catch {
+      setError(true);
+      setNotice(`We couldn’t send your inquiry. Please try again, or call ${contact.phone}.`);
+    } finally {
+      setSending(false);
+    }
   }
   return (
     <>
@@ -846,26 +854,15 @@ export function ContactPage() {
             <label htmlFor="message">Your Message</label>
             <textarea id="message" name="message" rows={5} required />
           </div>
-          <p className="form-notice">
-            Direct website delivery is not connected. This form prepares an email for you to review
-            and send to Megan.
-          </p>
           <div>
-            <Button variant="editorial" type="submit">
-              Prepare Inquiry Email <Mail />
+            <Button variant="editorial" type="submit" disabled={sending} aria-busy={sending}>
+              {sending ? "Sending…" : "Send Inquiry"} <ArrowRight />
             </Button>
           </div>
           {notice && (
             <div className={error ? "form-error" : "form-notice"} role={error ? "alert" : "status"}>
               {notice}
             </div>
-          )}
-          {draft && (
-            <Button variant="text" asChild>
-              <a href={draft}>
-                Open Email Draft <ArrowRight />
-              </a>
-            </Button>
           )}
         </form>
       </section>

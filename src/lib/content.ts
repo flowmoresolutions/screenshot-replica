@@ -8,7 +8,7 @@ export const testimonials = [
 export const faqs = [
 { question: 'How long does jewelry repair take?', answer: `${carePolicy.repairEligibility}. Repairs take approximately ${carePolicy.repairWeeks[0]}–${carePolicy.repairWeeks[1]} weeks, depending on the work required. Megan will provide an estimated timeframe after evaluating your piece.` },
 { question: 'What types of custom jewelry can you create?', answer: 'Engagement rings, wedding bands, necklaces, bracelets, earrings, personalized gifts and statement pieces. Megan works with you to understand your inspiration, explore options and coordinate the creation of your finished piece.' },
-{ question: 'What materials do you use for custom jewelry?', answer: 'Yellow, white and rose gold, platinum, sterling silver, diamonds, precious gemstones and semi-precious stones. Megan helps you select materials that complement your design, preferences and budget.' },
+{ question: 'What materials do you use for custom jewelry?', answer: 'Yellow, white and rose gold, platinum, diamonds and precious gemstones. Megan helps you select materials that complement your design, preferences and budget.' },
 { question: 'Do you offer warranties or guarantees on your jewelry?', answer: carePolicy.warranty },
 { question: 'How can I care for my jewelry?', answer: `Store jewelry in a cool, dry place away from direct sunlight. Avoid harsh chemicals and chlorine, and remove jewelry before sports or heavy lifting. Arrange regular cleaning and maintenance. ${carePolicy.cleaning}.` },
 { question: 'Do you carry jewelry inventory?', answer: 'M Bee Jewelry offers jewelry on demand rather than traditional retail inventory. Megan researches curated collections and presents carefully selected options tailored to you.' },

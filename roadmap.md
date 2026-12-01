@@ -10,3 +10,7 @@
 - [x] Copy every original photo and logo into organized public/images folders without altering bytes.
 - [x] Replace all active image references with local paths without changing presentation.
 - [x] Audit all pages, gallery controls, image requests and file integrity.
+## Client feedback phase 1
+- [x] Concierge messaging, About copy, Custom Design fixes, materials cleanup, heading prominence.
+- [x] Website contact form stores inquiries.
+- [ ] Owner email alerts for inquiries (needs a verified email domain).

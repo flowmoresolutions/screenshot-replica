@@ -32,5 +32,5 @@ use the editor.
 ## Website architecture
 - Keep each requested content page as a separate TanStack leaf route with its own head metadata; the root provides shared navigation and footer so all pages remain consistent.
 - Store original website media as physical files under public/images/{logo,client,jewelry,gallery} with original filenames and local /images/ paths in the shared photo mapping; this keeps source exports independent of image CDNs while preserving classifications and quality.
-- Use an explicitly labeled email-draft inquiry flow until a delivery service is connected; never report an inquiry as sent without verified delivery.
+- Contact inquiries submit through a server function into the contact_submissions table (no public access); owner email notifications require a verified email domain.
 - Generate sitemap and canonical URLs from the public site origin; update that origin and sitemap when a permanent production domain is assigned.

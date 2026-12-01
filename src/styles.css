@@ -192,7 +192,10 @@ h1 { font-size: 64px; } h2 { font-size: 44px; } h3 { font-size: 29px; }
 a { text-decoration: none; } button,a,input,textarea,select,summary { -webkit-tap-highlight-color: transparent; }
 a:focus-visible,summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
 img { display: block; max-width: 100%; }
-.eyebrow { font-size: 10px; text-transform: uppercase; font-weight: 500; color: var(--gold); margin-bottom: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--gold); margin-bottom: 20px; }
+.eyebrow-lg { font-size: 14px; letter-spacing: .2em; font-weight: 600; }
+.mission-section { gap: 90px; padding-block: 110px; }.mission-section h2 { margin: 0 0 36px; }.mission-section p { margin: 0 0 24px; max-width: 560px; line-height: 1.95; }.mission-section h3 { margin: 48px 0 18px; }
+@media (max-width: 850px) { .mission-section { padding-block: 70px; gap: 45px; } .eyebrow { font-size: 11px; } .eyebrow-lg { font-size: 12px; } }
 .container { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
 .site-header { height: 105px; position: sticky; top: 0; background: var(--background); border-bottom: 1px solid var(--border); z-index: 40; }
 .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 28px; }
