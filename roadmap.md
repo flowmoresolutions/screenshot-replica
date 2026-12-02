@@ -16,7 +16,7 @@
 - [ ] Owner email alerts for inquiries (needs a verified email domain).
 
 ## Resend notification preparation
-- [ ] Add a server-only owner notification after each inquiry is stored.
-- [ ] Keep sending safely inactive until Resend credentials are connected.
-- [ ] Test notification behavior without changing DNS or sending real email.
+- [x] Add a server-only owner notification after each inquiry is stored.
+- [x] Keep sending safely inactive until domain verification and explicit activation.
+- [x] Test notification behavior without changing DNS or sending real email.
 - [ ] Configure `notifications.mbeejewelry.com` after Namecheap access and record review.

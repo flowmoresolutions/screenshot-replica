@@ -15,18 +15,32 @@ export const submitInquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => inquirySchema.parse(input))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
-      first_name: data.first,
-      last_name: data.last,
-      email: data.email,
-      phone: data.phone || null,
-      interest: data.interest,
-      budget: data.budget || null,
-      message: data.message,
-    });
+    const { data: submission, error } = await supabaseAdmin
+      .from("contact_submissions")
+      .insert({
+        first_name: data.first,
+        last_name: data.last,
+        email: data.email,
+        phone: data.phone || null,
+        interest: data.interest,
+        budget: data.budget || null,
+        message: data.message,
+      })
+      .select("id")
+      .single();
     if (error) {
       console.error("Inquiry insert failed", error.message);
       return { ok: false as const };
+    }
+
+    const { sendInquiryNotification } = await import("./inquiry-email.server");
+    const notification = await sendInquiryNotification(submission.id, data);
+    if (!notification.sent && notification.reason !== "disabled") {
+      console.error(
+        "Inquiry notification failed",
+        notification.reason,
+        "detail" in notification ? notification.detail : "Email credentials are not configured",
+      );
     }
     return { ok: true as const };
   });
