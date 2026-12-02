@@ -14,3 +14,9 @@
 - [x] Concierge messaging, About copy, Custom Design fixes, materials cleanup, heading prominence.
 - [x] Website contact form stores inquiries.
 - [ ] Owner email alerts for inquiries (needs a verified email domain).
+
+## Resend notification preparation
+- [ ] Add a server-only owner notification after each inquiry is stored.
+- [ ] Keep sending safely inactive until Resend credentials are connected.
+- [ ] Test notification behavior without changing DNS or sending real email.
+- [ ] Configure `notifications.mbeejewelry.com` after Namecheap access and record review.
