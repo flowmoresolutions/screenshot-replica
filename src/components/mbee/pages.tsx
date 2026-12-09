@@ -7,15 +7,12 @@ import { Button } from "@/components/ui/button";
 import { categories, testimonials, contact, carePolicy } from "@/lib/content";
 import { photo, jewelryPhotos } from "@/lib/photos";
 import { Categories, CTA, FAQs, PageHeading, Process, QuoteFeature } from "./shared";
+import { HeroMedia } from "./HeroMedia";
 export function HomePage() {
   return (
     <>
       <section className="hero">
-        <img
-          src={photo(18).src}
-          alt="A thoughtful collection of gold and diamond rings"
-          fetchPriority="high"
-        />
+        <HeroMedia />
         <div className="container hero-content">
           <div className="eyebrow">Your personal fine jewelry concierge</div>
           <h1>

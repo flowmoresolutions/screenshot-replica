@@ -20,3 +20,7 @@
 - [x] Keep sending safely inactive until domain verification and explicit activation.
 - [x] Test notification behavior without changing DNS or sending real email.
 - [ ] Configure `notifications.mbeejewelry.com` after Namecheap access and record review.
+
+## Portable homepage video
+- [x] Recover the exact optimized MP4 and restore the existing hero playback without redesign.
+- [x] Verify local playback, repository tracking, and actual bytes in a source export.
