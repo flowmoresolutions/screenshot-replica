@@ -26,6 +26,7 @@ export type Database = {
           message: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           created_at?: string
