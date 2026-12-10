@@ -24,3 +24,7 @@
 ## Portable homepage video
 - [x] Recover the exact optimized MP4 and restore the existing hero playback without redesign.
 - [x] Verify local playback, repository tracking, and actual bytes in a source export.
+
+## Desktop homepage video reliability
+- [x] Keep the video mounted through autoplay rejections and retry playback safely.
+- [x] Verify desktop, tablet, mobile, reduced-motion, and correct MP4/byte-range responses.

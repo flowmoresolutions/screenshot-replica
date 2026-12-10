@@ -1,0 +1,16 @@
+# Serve the homepage video correctly on Hostinger LiteSpeed/Apache.
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.mp4$">
+    Header set Accept-Ranges "bytes"
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+# MP4 files are already compressed; do not compress them again.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "\.mp4$" no-gzip dont-vary
+</IfModule>
