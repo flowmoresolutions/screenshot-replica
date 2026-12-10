@@ -7,12 +7,12 @@ import { Button } from "@/components/ui/button";
 import { categories, testimonials, contact, carePolicy } from "@/lib/content";
 import { photo, jewelryPhotos } from "@/lib/photos";
 import { Categories, CTA, FAQs, PageHeading, Process, QuoteFeature } from "./shared";
-import { HeroMedia } from "./HeroMedia";
+import { HomeHeroBackground } from "./HomeHero";
 export function HomePage() {
   return (
     <>
       <section className="hero">
-        <HeroMedia />
+        <HomeHeroBackground />
         <div className="container hero-content">
           <div className="eyebrow">Your personal fine jewelry concierge</div>
           <h1>

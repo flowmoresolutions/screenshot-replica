@@ -35,4 +35,4 @@ use the editor.
 - Contact inquiries submit through a server function into the contact_submissions table (no public access); Resend owner notifications use a verified sending domain, fixed server-side sender/recipient, and explicit activation after DNS review.
 - Generate sitemap and canonical URLs from the public site origin; update that origin and sitemap when a permanent production domain is assigned.
 
-- Keep the optimized homepage video as actual tracked MP4 bytes at public/videos/homepage-jewelry-hero.mp4, referenced by /videos/homepage-jewelry-hero.mp4; local public media keeps source exports and independent deployments portable. Preserve HeroMedia playback and fallback behavior.
+- Keep the optimized homepage video as actual tracked MP4 bytes at public/videos/homepage-jewelry-hero.mp4, referenced by /videos/homepage-jewelry-hero.mp4; local public media keeps source exports and independent deployments portable. The hero video markup is emitted as raw HTML (HomeHero.tsx) so SSR output carries native muted/autoplay attributes that React omits; keep the poster fallback and reduced-motion pause.

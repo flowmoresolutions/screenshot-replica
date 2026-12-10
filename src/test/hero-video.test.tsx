@@ -1,69 +1,41 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { HeroMedia } from "@/components/mbee/HeroMedia";
+import { HomeHeroBackground, heroVideoSrc } from "@/components/mbee/HomeHero";
 
 function setReducedMotion(matches: boolean) {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: vi.fn().mockImplementation((query: string) => ({
-      matches,
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
+      matches, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn(),
     })),
   });
 }
 
-describe("homepage hero media", () => {
-  it("uses the local, natively muted, inline, looping homepage video when motion is allowed", async () => {
-    setReducedMotion(false);
-    Object.defineProperty(HTMLMediaElement.prototype, "play", {
-      configurable: true,
-      value: vi.fn().mockResolvedValue(undefined),
-    });
-    const { container } = render(<HeroMedia />);
-    await waitFor(() => expect(container.querySelector("video")).toBeInTheDocument());
-    const video = container.querySelector("video");
-    expect(video).toHaveAttribute("src", "/videos/homepage-jewelry-hero.mp4");
-    expect(video).toHaveProperty("muted", true);
-    expect(video).toHaveProperty("defaultMuted", true);
-    expect(video).toHaveAttribute("loop");
-    expect(video).toHaveAttribute("playsinline");
-    expect(video).toHaveAttribute("autoplay");
-    expect(video).toHaveAttribute("preload", "auto");
-
-    fireEvent.playing(video!);
-    expect(video).toHaveAttribute("data-ready", "true");
+describe("homepage hero video", () => {
+  it("server HTML carries the native autoplay attributes and the local MP4", () => {
+    const html = renderToString(<HomeHeroBackground />);
+    for (const attr of ["autoplay", "muted", "loop", "playsinline"]) expect(html).toMatch(new RegExp(`<video[^>]* ${attr}[ >]`));
+    expect(html).toContain(`src="${heroVideoSrc}" type="video/mp4"`);
+    expect(heroVideoSrc).toBe("/videos/homepage-jewelry-hero.mp4");
+    expect(html).toMatch(/<img[^>]*class="hero-fallback"[^>]*src="\/images\//);
   });
 
-  it("keeps the video mounted and retries after an autoplay rejection", async () => {
+  it("starts muted playback when motion is allowed", () => {
     setReducedMotion(false);
-    const play = vi
-      .fn()
-      .mockRejectedValueOnce(new DOMException("Autoplay blocked", "NotAllowedError"))
-      .mockResolvedValue(undefined);
-    Object.defineProperty(HTMLMediaElement.prototype, "play", {
-      configurable: true,
-      value: play,
-    });
-
-    const { container } = render(<HeroMedia />);
-    await waitFor(() => expect(play).toHaveBeenCalled());
-    await act(async () => Promise.resolve());
-    expect(container.querySelector("video")).toBeInTheDocument();
-    expect(container.querySelector("video")).toHaveAttribute("data-ready", "false");
-    expect(screen.getByRole("img")).toBeInTheDocument();
-
-    fireEvent.keyDown(document.body, { key: "Enter" });
-    await waitFor(() => expect(play).toHaveBeenCalledTimes(2));
-    expect(container.querySelector("video")).toBeInTheDocument();
+    const play = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: play });
+    const { container } = render(<HomeHeroBackground />);
+    expect(play).toHaveBeenCalled();
+    expect(container.querySelector("video")).toHaveProperty("muted", true);
   });
 
-  it("keeps the still image and never loads video when reduced motion is requested", async () => {
+  it("does not play when reduced motion is requested", () => {
     setReducedMotion(true);
-    const { container } = render(<HeroMedia />);
-    await waitFor(() => expect(window.matchMedia).toHaveBeenCalled());
-    expect(container.querySelector("video")).not.toBeInTheDocument();
-    expect(screen.getByRole("img")).toHaveAttribute("src", expect.stringMatching(/^\/images\//));
+    const play = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(HTMLMediaElement.prototype, "play", { configurable: true, value: play });
+    Object.defineProperty(HTMLMediaElement.prototype, "pause", { configurable: true, value: vi.fn() });
+    render(<HomeHeroBackground />);
+    expect(play).not.toHaveBeenCalled();
   });
 });
