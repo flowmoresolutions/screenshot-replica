@@ -28,3 +28,7 @@
 ## Desktop homepage video reliability
 - [x] Keep the video mounted through autoplay rejections and retry playback safely.
 - [x] Verify desktop, tablet, mobile, reduced-motion, and correct MP4/byte-range responses.
+
+## Seasonal snowfall
+- [x] Add a subtle, non-interactive site-wide effect with a December 11, 2026–January 1, 2027 UTC window.
+- [x] Verify automatic expiry, reduced-motion accessibility, desktop/mobile navigation and unchanged hero playback.
